@@ -127,7 +127,6 @@ async def lifespan(app: FastAPI):
     logger.info("Shutting down FaceRecog backend...")
 
     # Release AI model resources
-    global _face_service, _gait_service, _fusion_service
     _face_service = None
     _gait_service = None
     _fusion_service = None
