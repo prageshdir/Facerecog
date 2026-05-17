@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --scrollbar-width: 6px;
+    --scrollbar-track: #1e293b;
+    --scrollbar-thumb: #334155;
+    --scrollbar-thumb-hover: #475569;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+    height: var(--scrollbar-width);
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  html {
+    @apply bg-slate-950;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:bg-slate-800/70 hover:border-slate-600/70 transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-500 text-white font-medium px-4 py-2 rounded-lg
+           transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
+           focus:ring-offset-slate-900 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-700 hover:bg-slate-600 text-slate-100 font-medium px-4 py-2 rounded-lg
+           transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2
+           focus:ring-offset-slate-900 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply bg-danger-600 hover:bg-danger-500 text-white font-medium px-4 py-2 rounded-lg
+           transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-danger-500 focus:ring-offset-2
+           focus:ring-offset-slate-900 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply bg-slate-800 border border-slate-600 text-slate-100 placeholder-slate-400
+           rounded-lg px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-primary-500
+           focus:border-transparent transition-all duration-200;
+  }
+
+  .label-text {
+    @apply text-sm font-medium text-slate-300 mb-1 block;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white
+           hover:bg-slate-700/60 transition-all duration-150 text-sm font-medium;
+  }
+
+  .nav-link-active {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-white
+           bg-primary-600/20 border border-primary-500/30 text-sm font-medium;
+  }
+
+  .status-dot {
+    @apply inline-block w-2 h-2 rounded-full;
+  }
+
+  .status-dot-online {
+    @apply status-dot bg-success-500 shadow-glow-green;
+  }
+
+  .status-dot-offline {
+    @apply status-dot bg-danger-500 shadow-glow-red;
+  }
+
+  .status-dot-warning {
+    @apply status-dot bg-warning-500;
+  }
+
+  .table-header {
+    @apply text-left text-xs font-semibold text-slate-400 uppercase tracking-wider py-3 px-4;
+  }
+
+  .table-cell {
+    @apply py-3 px-4 text-sm text-slate-300;
+  }
+
+  .table-row {
+    @apply border-b border-slate-700/50 hover:bg-slate-700/30 transition-colors duration-100;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold text-white;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-slate-100;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-slate-400;
+  }
+
+  .metric-value {
+    @apply text-3xl font-bold text-white;
+  }
+
+  .metric-label {
+    @apply text-sm text-slate-400;
+  }
+
+  .confidence-bar-track {
+    @apply w-full h-2 bg-slate-700 rounded-full overflow-hidden;
+  }
+
+  .bounding-box-label {
+    @apply absolute bg-primary-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-sm
+           pointer-events-none select-none;
+  }
+
+  .alert-critical {
+    @apply border-l-4 border-danger-500 bg-danger-500/10;
+  }
+
+  .alert-high {
+    @apply border-l-4 border-warning-500 bg-warning-500/10;
+  }
+
+  .alert-medium {
+    @apply border-l-4 border-yellow-500 bg-yellow-500/10;
+  }
+
+  .alert-low {
+    @apply border-l-4 border-accent-500 bg-accent-500/10;
+  }
+
+  .code-block {
+    @apply bg-slate-950 border border-slate-700 rounded-lg p-4 font-mono text-sm text-green-400
+           overflow-auto max-h-80;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent;
+  }
+
+  .loading-skeleton {
+    @apply animate-pulse bg-slate-700 rounded;
+  }
+}
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  .border-glow-blue {
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5), 0 0 10px rgba(59, 130, 246, 0.2);
+  }
+
+  .border-glow-cyan {
+    box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.5), 0 0 10px rgba(6, 182, 212, 0.2);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .camera-grid-overlay {
+    background-image:
+      linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+/* React Hot Toast customization */
+.react-hot-toast-container {
+  z-index: 9999 !important;
+}
+
+/* Recharts customization */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+.recharts-default-tooltip {
+  background-color: #1e293b !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px !important;
+  color: #f1f5f9 !important;
+}
+
+.recharts-tooltip-label {
+  color: #94a3b8 !important;
+  font-size: 12px !important;
+}
+
+.recharts-cartesian-axis-tick-value {
+  fill: #64748b !important;
+  font-size: 11px !important;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #1e293b !important;
+}
+
+/* Animation for live indicator */
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+}
+
+.live-indicator {
+  animation: livePulse 1.5s ease-in-out infinite;
+}
+
+/* Scanline effect for cameras */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanline-effect::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(transparent, rgba(6, 182, 212, 0.3), transparent);
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+}
+
+/* Progress bar animations */
+@keyframes progressFill {
+  from { width: 0; }
+}
+
+.progress-fill {
+  animation: progressFill 0.8s ease-out forwards;
+}
+
+/* Training log scrolling */
+.training-log {
+  scroll-behavior: smooth;
+}
+
+/* Transition for page changes */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 200ms, transform 200ms;
+}
