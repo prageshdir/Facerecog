@@ -1,11 +1,16 @@
 """Pytest configuration and shared fixtures for backend tests."""
 import asyncio
 import os
+import sys
+from pathlib import Path
 import pytest
 import pytest_asyncio
 from httpx import AsyncClient, ASGITransport
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
+
+# Make the backend package importable
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
 
 os.environ.setdefault("DATABASE_URL", "postgresql+asyncpg://postgres:password@localhost:5432/facerecog_test")
 os.environ.setdefault("SECRET_KEY", "test-secret-key-for-pytest-minimum-32-characters")
@@ -20,6 +25,29 @@ TEST_DB_URL = os.environ["DATABASE_URL"]
 test_engine = create_async_engine(TEST_DB_URL, echo=False)
 TestSessionLocal = sessionmaker(test_engine, class_=AsyncSession, expire_on_commit=False)
 
+# Flag indicating whether a real database is reachable
+_db_available = False
+try:
+    import asyncio as _asyncio
+    import asyncpg as _asyncpg
+
+    async def _check_db():
+        try:
+            conn = await _asyncpg.connect(
+                host="localhost", port=5432,
+                user="postgres", password="password",
+                database="facerecog_test",
+                timeout=2,
+            )
+            await conn.close()
+            return True
+        except Exception:
+            return False
+
+    _db_available = _asyncio.get_event_loop_policy().new_event_loop().run_until_complete(_check_db())
+except Exception:
+    _db_available = False
+
 
 @pytest.fixture(scope="session")
 def event_loop():
@@ -28,8 +56,10 @@ def event_loop():
     loop.close()
 
 
-@pytest_asyncio.fixture(scope="session", autouse=True)
+@pytest_asyncio.fixture(scope="session", autouse=False)
 async def setup_database():
+    if not _db_available:
+        pytest.skip("PostgreSQL not available — skipping database fixtures")
     async with test_engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     yield

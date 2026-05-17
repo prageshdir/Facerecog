@@ -1,7 +1,5 @@
 """tests/backend/test_auth.py — Pytest tests for authentication endpoints."""
 
-from __future__ import annotations
-
 import time
 from typing import Any, Dict, Generator
 from unittest.mock import MagicMock, patch
